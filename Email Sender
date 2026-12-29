@@ -1,0 +1,17 @@
+import smtplib
+sender="your_gmail@gmail.com"
+reciever="friend@example.com"
+password="your_app_password"
+
+message="Hi there.\n This is a test email sent from python."
+
+#send email
+
+server=smtplib.SMTP("smtp.gmail.com",587)
+server.starttls()
+server.login(sender,password)
+server.sendmail(sender,reciever,message)
+server.quit()
+
+print("Email sent successfully")
+
